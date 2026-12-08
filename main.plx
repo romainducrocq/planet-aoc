@@ -8,6 +8,7 @@ answers: [m4_eval(YEARS` - 2014')][25][2]string = $(
 m4_ifdef(`CHECK_ANSWER', `
     $( # year 2026
         $("145344468", "11290448"),           # day 1
+        $("3681", "5935"),                    # day 2
         $(nil)
     ),
     $( # year 2025
