@@ -1,13 +1,13 @@
 import "libaoc"
 
-pub fn part_1(none) i64 {
+pub fn part_1(none) string {
     sum: i64 = 0
-    s: string = input.text[input.lines - 1]
+    s: string = input_text()[input_lines() - 1]
     loop j: i32 = 0 while s[j] == '+' or s[j] == '*' {
         mode: char = s[j]
         result: i64 = ? mode == '+' then 0 else 1
-        loop i: i32 = 0 while i < input.lines - 1 .. ++i {
-            v: string = @input.text[i][j]
+        loop i: i32 = 0 while i < input_lines() - 1 .. ++i {
+            v: string = @input_text()[i][j]
             loop while v[] == ' ' {
                 v++
             }
@@ -25,22 +25,22 @@ pub fn part_1(none) i64 {
             j++
         }
     }
-    return sum
+    return submit(sum)
 }
 
-pub fn part_2(none) i64 {
+pub fn part_2(none) string {
     sum: i64 = 0
-    s: string = input.text[input.lines - 1]
+    s: string = input_text()[input_lines() - 1]
     loop j: i32 = 0 while s[j] == '+' or s[j] == '*' {
         mode: char = s[j]
         result: i64 = ? mode == '+' then 0 else 1
         loop {
             value: i64 = 0
             digits: bool = false
-            loop i: i32 = 0 while i < input.lines - 1 .. ++i {
-                if '0' <= input.text[i][j] and input.text[i][j] <= '9' {
+            loop i: i32 = 0 while i < input_lines() - 1 .. ++i {
+                if '0' <= input_text()[i][j] and input_text()[i][j] <= '9' {
                     digits = true
-                    value = 10 * value + input.text[i][j] - '0'
+                    value = 10 * value + input_text()[i][j] - '0'
                 }
             }
             if not digits {
@@ -60,5 +60,5 @@ pub fn part_2(none) i64 {
             j++
         }
     }
-    return sum
+    return submit(sum)
 }

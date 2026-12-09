@@ -1,14 +1,13 @@
 import "libaoc"
 use "stdio"
 use "stdlib"
-use "time"
 
 nr_variants: [6]i32;
 pieces: [6][8][3][3]char;
 piece_size: [6]i32;
 
 fn fit_region(i: i32) bool {
-    s: string = input.text[i]
+    s: string = input_text()[i]
     w: i32 = parse_num(@s)
     s++
     h: i32 = parse_num(@s)
@@ -25,12 +24,12 @@ fn fit_region(i: i32) bool {
     return empty > 0
 }
 
-pub fn part_1(none) i64 {
+pub fn part_1(none) string {
     loop p: i32 = 0 while p < 6 .. ++p {
         piece: [3][3]char;
         loop i: i32 = 0 while i < 3 .. ++i {
             loop j: i32 = 0 while j < 3 .. ++j {
-                piece[i][j] = pieces[p][0][i][j] = input.text[1 + 5 * p + i][j]
+                piece[i][j] = pieces[p][0][i][j] = input_text()[1 + 5 * p + i][j]
             }
         }
         nr_variants[p] = 1
@@ -81,23 +80,15 @@ pub fn part_1(none) i64 {
         }
     }
     nr_fit: i32 = 0
-    loop i: i32 = 30 while i < input.lines .. ++i {
+    loop i: i32 = 30 while i < input_lines() .. ++i {
         if fit_region(i) {
             nr_fit++
         }
     }
-    return nr_fit
+    return submit(nr_fit)
 }
 
-pub fn part_2(none) i64 {
-    rawtime: u64;
-    timeinfo: *struc tm = nil
-    timebuf: [128]char = $(nil)
-
-    time(@rawtime)
-    timeinfo = localtime(@rawtime)
-    strftime(timebuf, 80, "%x at %I:%M%p", timeinfo)
-    print(fmt3("You saved Christmas on ", timebuf, "!\n"))
-
-    exit(0)
+pub fn part_2(none) string {
+    you_saved_christmas()
+    return nil
 }

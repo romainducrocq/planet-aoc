@@ -11,6 +11,7 @@ m4_define(`COMPARE_NONE', `1')m4_dnl
 m4_define(`COMPARE_INT', `2')m4_dnl
 m4_define(`COMPARE_DIST', `3')m4_dnl
 compare_def: i32 = COMPARE_NONE
+
 pub fn qsort_compare(a: *any, b: *any) i32 {
     match compare_def {
         -> COMPARE_INT {
@@ -29,9 +30,9 @@ pub fn qsort_compare(a: *any, b: *any) i32 {
     }
 }
 
-pub fn part_1(none) i64 {
-    loop i: i32 = 0 while i < input.lines .. ++i {
-        s: *char = input.text[i]
+pub fn part_1(none) string {
+    loop i: i32 = 0 while i < input_lines() .. ++i {
+        s: *char = input_text()[i]
         boxes[i].x = parse_num(@s)
         s++
         boxes[i].y = parse_num(@s)
@@ -40,7 +41,7 @@ pub fn part_1(none) i64 {
         boxes[i].circuit = i
     }
     nr_dist: i32 = 0
-    loop i: i32 = 1 while i < input.lines .. ++i {
+    loop i: i32 = 1 while i < input_lines() .. ++i {
         loop j: i32 = 0 while j < i .. ++j {
             dists[nr_dist].box1 = i
             dists[nr_dist].box2 = j
@@ -53,7 +54,7 @@ pub fn part_1(none) i64 {
     }
     compare_def = COMPARE_DIST
     qsort_f(dists, nr_dist, sizeof(dists[0]))
-    loop i: i32 = 0 while i < input.lines .. ++i {
+    loop i: i32 = 0 while i < input_lines() .. ++i {
         circuit1: i32 = boxes[dists[i].box1].circuit
         circuit2: i32 = boxes[dists[i].box2].circuit
         if circuit2 < circuit1 {
@@ -61,31 +62,31 @@ pub fn part_1(none) i64 {
             circuit1 = circuit2
             circuit2 = h
         }
-        loop j: i32 = 0 while j < input.lines .. ++j {
+        loop j: i32 = 0 while j < input_lines() .. ++j {
             if boxes[j].circuit == circuit2 {
                 boxes[j].circuit = circuit1
             }
         }
     }
     circuit_sizes: [1000]i32;
-    loop i: i32 = 0 while i < input.lines .. ++i {
+    loop i: i32 = 0 while i < input_lines() .. ++i {
         circuit_sizes[i] = 0
     }
-    loop i: i32 = 0 while i < input.lines .. ++i {
+    loop i: i32 = 0 while i < input_lines() .. ++i {
         circuit_sizes[boxes[i].circuit]++
     }
     compare_def = COMPARE_INT
-    qsort_f(circuit_sizes, input.lines, sizeof(circuit_sizes[0]))
+    qsort_f(circuit_sizes, input_lines(), sizeof(circuit_sizes[0]))
     answer: i64 = 1
     loop i: i32 = 0 while i < 3 .. ++i {
         answer *= circuit_sizes[i]
     }
-    return answer
+    return submit(answer)
 }
 
-pub fn part_2(none) i64 {
+pub fn part_2(none) string {
     answer: i64 = 0
-    loop i: i32 = 0 while i < input.lines * (input.lines - 1) / 2 .. ++i {
+    loop i: i32 = 0 while i < input_lines() * (input_lines() - 1) / 2 .. ++i {
         circuit1: i32 = boxes[dists[i].box1].circuit
         circuit2: i32 = boxes[dists[i].box2].circuit
         if circuit1 ~= circuit2 {
@@ -94,7 +95,7 @@ pub fn part_2(none) i64 {
                 circuit1 = circuit2
                 circuit2 = h
             }
-            loop j: i32 = 0 while j < input.lines .. ++j {
+            loop j: i32 = 0 while j < input_lines() .. ++j {
                 if boxes[j].circuit == circuit2 {
                     boxes[j].circuit = circuit1
                 }
@@ -102,5 +103,5 @@ pub fn part_2(none) i64 {
             answer = boxes[dists[i].box1].x * boxes[dists[i].box2].x
         }
     }
-    return answer
+    return submit(answer)
 }

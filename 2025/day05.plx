@@ -1,17 +1,17 @@
 import "libaoc"
 use "stdlib"
 
-pub fn part_1(none) i64 {
+pub fn part_1(none) string {
     i: i32 = 0
-    loop while input.text[i][0] ~= nil {
+    loop while input_text()[i][0] ~= nil {
         i++
     }
     count: i32 = 0
-    loop i++ while i < input.lines .. ++i {
-        line: *char = input.text[i]
+    loop i++ while i < input_lines() .. ++i {
+        line: *char = input_text()[i]
         id: i64 = parse_num(@line)
-        loop i1: i32 = 0 while input.text[i1][0] ~= nil .. ++i1 {
-            line = input.text[i1]
+        loop i1: i32 = 0 while input_text()[i1][0] ~= nil .. ++i1 {
+            line = input_text()[i1]
             from: i64 = parse_num(@line)
             line++
             to: i64 = parse_num(@line)
@@ -21,7 +21,7 @@ pub fn part_1(none) i64 {
             }
         }
     }
-    return count
+    return submit(count)
 }
 
 type struc range_t(from: i64, to: i64, next: *struc range_t)
@@ -50,10 +50,10 @@ fn add_range(ref_ranges: **struc range_t, from: i64, to: i64) none {
     }
 }
 
-pub fn part_2(none) i64 {
+pub fn part_2(none) string {
     ranges: *struc range_t = nil
-    loop i: i32 = 0 while input.text[i][0] ~= nil .. ++i {
-        line: *char = input.text[i]
+    loop i: i32 = 0 while input_text()[i][0] ~= nil .. ++i {
+        line: *char = input_text()[i]
         from: i64 = parse_num(@line)
         line++
         to: i64 = parse_num(@line)
@@ -66,5 +66,5 @@ pub fn part_2(none) i64 {
         next_range = next_range[].next
         free(prev_range)
     }
-    return count
+    return submit(count)
 }

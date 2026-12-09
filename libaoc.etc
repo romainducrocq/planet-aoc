@@ -1,9 +1,21 @@
-type struc FileText(lines: i32, width: i32, buf: string, text: *string)
-extrn input: struc FileText;
-extrn fn part_1(none) i64;
-extrn fn part_2(none) i64;
+extrn fn part_1(none) string;
+extrn fn part_2(none) string;
 
-pub fn ftext_close(filetext: *struc FileText) none;
-pub fn ftext_read(filename: string, filetext: *struc FileText) i32;
-pub fn ftext_dd(i: i32, j: i32, filetext: *struc FileText) char;
+# Submit solution
+pub fn submit(val: i64) string;
+pub fn submit_coord(x: i32, y: i32) string;
+pub fn submit_text(str: string, len: u32) string;
+pub fn you_saved_christmas(none) none;
+
+# Read puzzle input
+pub fn input_lines(none) i32;
+pub fn input_width(none) i32;
+pub fn input_text(none) *string;
+pub fn input_dd(i: i32, j: i32) char;
+pub fn puzzle_close(none) none;
+pub fn puzzle_read(filename: string) i32;
+
+# Helpers
+pub fn gcd(a: i64, b: i64) i64;
+pub fn octal(i: i32) i64;
 pub fn parse_num(str: *string) i64;

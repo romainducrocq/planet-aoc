@@ -3,9 +3,9 @@ use "ctype"
 use "stdio"
 use "string"
 
-pub fn part_1(none) i64 {
+pub fn part_1(none) string {
     sum: i64 = 0
-    str: string = input.text[0]
+    str: string = input_text()[0]
     loop {
         str2: string = str
         len1: i32 = 0
@@ -31,11 +31,11 @@ pub fn part_1(none) i64 {
                             else ? len == 10 then 100000
                                 else 0)
             if len == 0 {
-                return 0
+                return nil
             }
             h1: i64 = n1 / factor
             h2: i64 = n2 / factor
-            loop h: i64 = h1 while h <= h2 .. h++ {
+            loop h: i64 = h1 while h <= h2 .. ++h {
                 if h * 10 >= factor and h < factor {
                     i: i64 = factor * h + h
                     if n1 <= i and i <= n2 {
@@ -49,12 +49,12 @@ pub fn part_1(none) i64 {
         }
         str++
     }
-    return sum
+    return submit(sum)
 }
 
-pub fn part_2(none) i64 {
+pub fn part_2(none) string {
     sum: i64 = 0
-    str: string = input.text[0]
+    str: string = input_text()[0]
     loop {
         str2: string = str
         len1: i32 = 0
@@ -101,5 +101,5 @@ pub fn part_2(none) i64 {
         }
         str++
     }
-    return sum
+    return submit(sum)
 }

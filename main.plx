@@ -4,40 +4,41 @@ use "stdlib"
 use "string"
 
 m4_define(`YEARS', `2026')m4_dnl
-answers: [m4_eval(YEARS` - 2014')][25][2]i64 = $(
+answers: [m4_eval(YEARS` - 2014')][25][2]string = $(
 m4_ifdef(`CHECK_ANSWER', `
     $( # year 2026
         $(nil)
     ),
     $( # year 2025
-        $(1147, 6789),                    # day 1
-        $(8576933996, 25663320831),       # day 2
-        $(17301, 172162399742349),        # day 3
-        $(1460, 9243),                    # day 4
-        $(681, 348820208020395),          # day 5
-        $(6172481852142, 10188206723429), # day 6
-        $(1660, 305999729392659),         # day 7
-        $(50760, 3206508875),             # day 8
-        $(4750176210, 1574684850),        # day 9
-        $(514, 21824),                    # day 10
-        $(688, 293263494406608),          # day 11
-        $(457, 0)                         # day 12
+        $("1147", "6789"),                    # day 1
+        $("8576933996", "25663320831"),       # day 2
+        $("17301", "172162399742349"),        # day 3
+        $("1460", "9243"),                    # day 4
+        $("681", "348820208020395"),          # day 5
+        $("6172481852142", "10188206723429"), # day 6
+        $("1660", "305999729392659"),         # day 7
+        $("50760", "3206508875"),             # day 8
+        $("4750176210", "1574684850"),        # day 9
+        $("514", "21824"),                    # day 10
+        $("688", "293263494406608"),          # day 11
+        $("457", nil)                         # day 12
     )
 ', `
     $($(nil))
 ')
 )m4_dnl
 
-fn check_answer(part: i64, answer: i64) none {
-    s: [32]char = $(nil)
-    print(ltostr(s, part))
+fn check_answer(solution: string, answer: string) none {
+    if solution {
+        print(solution)
+    }
     if not answer {
         puts("")
         return none
     }
-    if part ~= answer {
+    if strncmp(solution, answer, strlen(answer) + 1) {
         puts(" - Wrong answer")
-        ftext_close(@input)
+        puzzle_close()
         exit(1)
     }
     puts(" - OK")
@@ -51,7 +52,7 @@ pub fn main(_: i32, args: *string) i32 {
     snprint(filename, 22, fmt3("inputs/", exec, ".txt"))
     exec[4] = nil
 
-    if (ftext_read(filename, @input)) {
+    if (puzzle_read(filename)) {
         fprint(get_stderr(), fmt3("Cannot open file ", filename, "\n"))
         exit(1)
     }
@@ -59,7 +60,7 @@ pub fn main(_: i32, args: *string) i32 {
     year: i32 = YEARS - strtol(exec, nil, 10)
     check_answer(part_1(), answers[year][day][0])
     check_answer(part_2(), answers[year][day][1])
-    ftext_close(@input)
+    puzzle_close()
 
     return 0
 }

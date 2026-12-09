@@ -1,10 +1,10 @@
 import "libaoc"
 
-pub fn part_1(none) i64 {
+pub fn part_1(none) string {
     pos: i64 = 50
     password: i32 = 0
-    loop i: i32 = 0 while i < input.lines .. ++i {
-        str: string = input.text[i]
+    loop i: i32 = 0 while i < input_lines() .. ++i {
+        str: string = input_text()[i]
         dir: char = str++[]
         clicks: i64 = parse_num(@str)
         if dir == 'R' {
@@ -20,14 +20,14 @@ pub fn part_1(none) i64 {
             password++
         }
     }
-    return password
+    return submit(password)
 }
 
-pub fn part_2(none) i64 {
+pub fn part_2(none) string {
     pos: i64 = 50
     password: i32 = 0
-    loop i: i32 = 0 while i < input.lines .. ++i {
-        str: string = input.text[i]
+    loop i: i32 = 0 while i < input_lines() .. ++i {
+        str: string = input_text()[i]
         dir: char = str++[]
         clicks: i64 = parse_num(@str)
         if dir == 'R' {
@@ -51,5 +51,5 @@ pub fn part_2(none) i64 {
             }
         }
     }
-    return password
+    return submit(password)
 }

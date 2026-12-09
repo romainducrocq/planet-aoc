@@ -15,16 +15,16 @@ pub fn qsort_compare(a: *any, b: *any) i32 {
             else 0)
 }
 
-pub fn part_1(none) i64 {
-    loop i: i32 = 0 while i < input.lines .. ++i {
-        s: string = input.text[i]
+pub fn part_1(none) string {
+    loop i: i32 = 0 while i < input_lines() .. ++i {
+        s: string = input_text()[i]
         redtiles[i].x = parse_num(@s)
         s++
         redtiles[i].y = parse_num(@s)
     }
     nr_area: i32 = 0
-    loop i: i32 = 1 while i < input.lines .. ++i {
-        loop j: i32 = 0 while j < i .. j++ {
+    loop i: i32 = 1 while i < input_lines() .. ++i {
+        loop j: i32 = 0 while j < i .. ++j {
             areas[nr_area].redtile1 = i
             areas[nr_area].redtile2 = j
             dx: i64 = redtiles[i].x - redtiles[j].x
@@ -40,11 +40,11 @@ pub fn part_1(none) i64 {
         }
     }
     qsort_f(areas, nr_area, sizeof(areas[0]))
-    return areas[0].area
+    return submit(areas[0].area)
 }
 
-pub fn part_2(none) i64 {
-    nr_areas: i32 = input.lines * (input.lines - 1) / 2
+pub fn part_2(none) string {
+    nr_areas: i32 = input_lines() * (input_lines() - 1) / 2
     loop a: i32 = 0 while a < nr_areas .. ++a {
         t1: i32 = areas[a].redtile1
         x1: i64 = redtiles[t1].x
@@ -63,13 +63,13 @@ pub fn part_2(none) i64 {
             y2 = h
         }
         next: bool = true
-        loop i: i32 = 0 while i < input.lines and next .. ++i {
+        loop i: i32 = 0 while i < input_lines() and next .. ++i {
             if x1 < redtiles[i].x and redtiles[i].x < x2 and y1 < redtiles[i].y and redtiles[i].y < y2 {
                 next = false
             }
         }
-        loop i1: i32 = 0 while i1 < input.lines and next .. ++i1 {
-            i2: i32 = (i1 + 1) % input.lines
+        loop i1: i32 = 0 while i1 < input_lines() and next .. ++i1 {
+            i2: i32 = (i1 + 1) % input_lines()
             xl1: i64 = redtiles[i1].x
             yl1: i64 = redtiles[i1].y
             xl2: i64 = redtiles[i2].x
@@ -96,8 +96,8 @@ pub fn part_2(none) i64 {
             }
         }
         if next {
-            return areas[a].area
+            return submit(areas[a].area)
         }
     }
-    return 0
+    return nil
 }

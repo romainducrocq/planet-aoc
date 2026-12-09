@@ -1,9 +1,9 @@
 import "libaoc"
 
-pub fn part_1(none) i64 {
+pub fn part_1(none) string {
     count: i64 = 0
-    loop i: i32 = 0 while i < input.lines .. ++i {
-        s: string = input.text[i]
+    loop i: i32 = 0 while i < input_lines() .. ++i {
+        s: string = input_text()[i]
         pattern: i32 = 0
         s++
         loop i: i32 = 1 while s[] ~= ']' .. i *= 2 {
@@ -44,10 +44,9 @@ pub fn part_1(none) i64 {
         }
         count += min
     }
-    return count
+    return submit(count)
 }
 
-nr_pos: i32;
 nr_buttons: i32;
 jolting: [100]i64;
 min_press: i32;
@@ -106,14 +105,14 @@ fn search_min_press(jolt: i32, button: i32) none {
     }
 }
 
-pub fn part_2(none) i64 {
+pub fn part_2(none) string {
     count: i64 = 0
-    loop i: i32 = 0 while i < input.lines .. ++i {
-        s: string = input.text[i]
+    loop i: i32 = 0 while i < input_lines() .. ++i {
+        s: string = input_text()[i]
         loop while s[] ~= '(' {
             s++
         }
-        nr_pos = (s - input.text[i]) - 3
+        nr_pos: i32 = (s - input_text()[i]) - 3
         nr_buttons = 0
         loop while s[] == '(' {
             loop p: i32 = 0 while p < nr_pos .. ++p {
@@ -168,5 +167,5 @@ pub fn part_2(none) i64 {
         search_min_press(0, nr_buttons - 1)
         count += min_press
     }
-    return count
+    return submit(count)
 }

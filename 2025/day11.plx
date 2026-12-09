@@ -47,9 +47,9 @@ fn calc_paths(node: *struc node_t) i64 {
     return paths
 }
 
-pub fn part_1(none) i64 {
-    loop i: i32 = 0 while i < input.lines .. ++i {
-        s: string = input.text[i]
+pub fn part_1(none) string {
+    loop i: i32 = 0 while i < input_lines() .. ++i {
+        s: string = input_text()[i]
         node: *struc node_t = add_node(s)
         s += 4
         loop while s[] == ' ' {
@@ -63,10 +63,10 @@ pub fn part_1(none) i64 {
     }
     to_node = add_node("out")
     answer: i64 = calc_paths(add_node("you"))
-    return answer
+    return submit(answer)
 }
 
-pub fn part_2(none) i64 {
+pub fn part_2(none) string {
     to_node = add_node("out")
     answer: i64 = calc_paths(add_node("dac"))
     loop node: *struc node_t = all_nodes while node ~= nil .. node = node[].next {
@@ -79,5 +79,5 @@ pub fn part_2(none) i64 {
     }
     to_node = add_node("fft")
     answer *= calc_paths(add_node("svr"))
-    return answer
+    return submit(answer)
 }
