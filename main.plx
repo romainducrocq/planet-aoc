@@ -16,6 +16,7 @@ m4_ifdef(`CHECK_ANSWER', `
         $("10495,13511", "14259,14236"),           # day 7
         $("gsqcjhtqgsjhtnct", "jcqtnsjhtncgsjhq"), # day 8
         $("7975420938", "8776924393"),             # day 9
+        $("31054233600", "783045120"),             # day 10
         $(nil)
     ),
     $( # year 2025
